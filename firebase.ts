@@ -1,12 +1,20 @@
-import { initializeApp } from "firebase/app";
+import { initializeApp, getApps } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 
-// Replace the following with your app's Firebase project configuration
-// See: https://support.google.com/firebase/answer/7015592
 const firebaseConfig = {
-    // TODO ... YOUR FIREBASE_CONFIGURATION
+  apiKey: "AIzaSyDOnsBfk0MmRWfSQrDOwccN_DNwLaaHZgo",
+  authDomain: "dv-300.firebaseapp.com",
+  projectId: "dv-300",
+  storageBucket: "dv-300.firebasestorage.app",
+  messagingSenderId: "1048956537550",
+  appId: "1:1048956537550:web:5d768fc88c6797db205e9f"
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 
-// TODO: Initialize Cloud Firestore, Cloud Storage and get a reference to the service
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const storage = getStorage(app);
